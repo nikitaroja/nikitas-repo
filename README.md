@@ -1,21 +1,21 @@
-# iOS APT-репозиторий
+# iOS APT Repository
 
-Публичный APT-репозиторий для jailbreak-пакетов. Совместим с менеджерами пакетов, поддерживающими стандартные APT-источники: Cydia, Zebra, Sileo и другими.
+Public APT repository for jailbreak packages. Compatible with package managers that support standard APT sources, including Cydia, Zebra, Sileo, and others.
 
-## Как добавить источник
+## Add the repository
 
-После первой публикации GitHub Pages добавьте в менеджере пакетов этот источник:
+Add this source to your package manager:
 
 ```text
-https://nikitaroja.github.io/ios-packages/
+https://nikitaroja.github.io/repo/
 ```
 
-Укажите URL полностью, включая `https://` и завершающий `/`.
+Use the full URL, including `https://` and the final `/`.
 
-## Как загрузить `.deb`
+## Upload a `.deb` package
 
-1. Скопируйте файл `.deb` в корень репозитория (рядом с этим README).
-2. В терминале, открытом в папке репозитория, выполните:
+1. Copy the `.deb` file to the repository root (next to this README).
+2. In a terminal opened in the repository folder, run:
 
    ```sh
    git add your-package.deb
@@ -23,17 +23,17 @@ https://nikitaroja.github.io/ios-packages/
    git push
    ```
 
-   Замените `your-package.deb` и текст коммита на имя своего файла/пакета.
-3. Дождитесь завершения workflow **Publish APT repository** во вкладке **Actions** репозитория. Он создаст APT-индексы и опубликует пакет. Затем обновите источник в менеджере пакетов.
+   Replace `your-package.deb` and the commit message with your package filename/name.
+3. Wait for the **Publish APT repository** workflow to finish in the repository's **Actions** tab. It generates the APT indexes and publishes the package. Then refresh the source in your package manager.
 
-Можно загрузить несколько `.deb` одним коммитом. В каждом пакете должны быть корректные Debian control-метаданные (например, `Package`, `Version`, `Architecture`). Проверить их можно так:
+You can upload multiple `.deb` files in one commit. Each package must contain valid Debian control metadata (such as `Package`, `Version`, and `Architecture`). Check it with:
 
 ```sh
 dpkg-deb -I your-package.deb
 ```
 
-При обновлении используйте новую версию пакета. GitHub не принимает отдельные файлы больше 100 MiB; Git LFS не подходит для прямой установки APT-клиентами, поэтому для больших пакетов нужен другой хостинг.
+Use a new package version when publishing an update. GitHub blocks individual files larger than 100 MiB; Git LFS files are not directly served as installable APT packages, so larger packages need another host.
 
-## Как работает публикация
+## How publishing works
 
-GitHub Actions находит `.deb` в корне репозитория, создаёт индексы `Packages`, `Packages.gz` и `Packages.bz2`, а затем публикует их вместе с пакетами на GitHub Pages. Не редактируйте сгенерированные индексы вручную.
+GitHub Actions scans `.deb` files in the repository root, generates the `Packages`, `Packages.gz`, and `Packages.bz2` indexes, then publishes them with the packages to GitHub Pages. Do not edit the generated indexes manually.
