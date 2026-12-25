@@ -1,0 +1,53 @@
+name: Publish APT repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Enable GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Build APT package indexes
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes dpkg-dev
+          mkdir -p _site
+          find . -maxdepth 1 -type f -name '*.deb' -exec cp -t _site {} +
+          cd _site
+          if find . -maxdepth 1 -type f -name '*.deb' -print -quit | grep -q .; then
+            dpkg-scanpackages --multiversion . /dev/null > Packages
+          else
+            : > Packages
+          fi
+          gzip -9c Packages > Packages.gz
+          bzip2 -9kc Packages > Packages.bz2
+          cp ../index.html .
+          touch .nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
