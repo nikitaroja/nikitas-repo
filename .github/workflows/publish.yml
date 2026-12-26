@@ -40,6 +40,7 @@ jobs:
           fi
           gzip -9c Packages > Packages.gz
           bzip2 -9kc Packages > Packages.bz2
+          cp ../CydiaIcon.png ../ipa-archive.png .
           cp ../index.html .
           touch .nojekyll
           apt-ftparchive release . > Release
